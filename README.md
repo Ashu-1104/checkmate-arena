@@ -71,6 +71,17 @@ pnpm --filter server test:integration      # needs PostgreSQL via PG* env vars
 
 The integration tests start the real server and play games over the HTTP actions and event streams, including a game ending on time. CI runs lint, builds and every test against a PostgreSQL service on each push and pull request.
 
+## Credits
+
+CheckMate Arena started as a fork of [chessu](https://github.com/dotnize/chessu) by Nathaniel Tampus (MIT), which provided the base game: lobbies with invite links, spectating and chat, accounts, the game archive and the themes. Built on top of it here:
+
+- the real-time layer rebuilt from Socket.IO to Server-Sent Events + PostgreSQL (locked transactions, event log, presence), so it runs on serverless hosts
+- time controls with server-authoritative clocks
+- resign and draw offers
+- Elo ratings and the leaderboard
+- Play vs Computer with Stockfish in a Web Worker
+- unit and integration tests, CI, and the Vercel deployment
+
 ## Third-party software
 
 Play vs Computer uses [Stockfish](https://stockfishchess.org) via [stockfish.js](https://github.com/niklasf/stockfish.js), licensed under the GPLv3. The engine is copied unmodified into `client/public/engine` at install time and runs as a separate Web Worker; its license is served alongside it.
