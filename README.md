@@ -75,7 +75,7 @@ The integration tests start the real server and play games over the HTTP actions
 
 CheckMate Arena started as a fork of [chessu](https://github.com/dotnize/chessu) by Nathaniel Tampus (MIT), which provided the base game: lobbies with invite links, spectating and chat, accounts, the game archive and the themes. Built on top of it here:
 
-- the real-time layer rebuilt from Socket.IO to Server-Sent Events + PostgreSQL (locked transactions, event log, presence), so it runs on serverless hosts
+- Real-time multiplayer chess with server-synced clocks, Elo ratings, resign/draw offers and a Stockfish AI opponent. Next.js, TypeScript, Server-Sent Events, PostgreSQL.
 - time controls with server-authoritative clocks
 - resign and draw offers
 - Elo ratings and the leaderboard
