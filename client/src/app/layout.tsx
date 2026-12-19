@@ -2,6 +2,8 @@ import "@/styles/globals.css";
 
 import type { ReactNode } from "react";
 
+import { Analytics } from "@vercel/analytics/next";
+
 import { SITE_URL } from "@/config";
 
 import Footer from "@/components/Footer";
@@ -53,6 +55,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </ContextProvider>
 
         <Footer />
+
+        <Analytics />
 
         {/* next/script issue: https://github.com/vercel/next.js/issues/43402 */}
         <script
